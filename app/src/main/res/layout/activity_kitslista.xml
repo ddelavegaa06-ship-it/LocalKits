@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#303135"
+    android:orientation="vertical"
+    android:padding="20dp"
+    tools:context=".Kitslista">
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnRegresar"
+        android:layout_width="wrap_content"
+        android:layout_height="48dp"
+        android:text="@string/btn_volver"
+        android:textColor="#2ECC71"
+        android:textSize="14sp"
+        app:backgroundTint="#1E1E1E"
+        app:cornerRadius="12dp"
+        app:strokeColor="#2ECC71"
+        app:strokeWidth="1dp" />
+
+    <TextView
+        android:id="@+id/txtTituloLista"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="12dp"
+        android:textColor="#FFFFFF"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        tools:text="Comida rápida" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnActivarUbicacion"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginBottom="12dp"
+        android:text="@string/ubicacion_btn_permiso"
+        android:textColor="#121212"
+        android:textSize="14sp"
+        android:visibility="gone"
+        app:backgroundTint="#F1C40F"
+        app:cornerRadius="12dp"
+        tools:visibility="visible" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <ListView
+            android:id="@+id/lvwLugares"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:divider="@android:color/transparent"
+            android:dividerHeight="0dp"
+            android:padding="2dp" />
+
+        <TextView
+            android:id="@+id/txtVacio"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="@string/lista_vacia"
+            android:textColor="#B0B0B0"
+            android:textSize="15sp" />
+
+    </FrameLayout>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnAgregarLugar"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:layout_marginTop="12dp"
+        android:text="@string/lista_agregar"
+        android:textColor="#121212"
+        android:textSize="16sp"
+        app:backgroundTint="#2ECC71"
+        app:cornerRadius="16dp" />
+
+</LinearLayout>

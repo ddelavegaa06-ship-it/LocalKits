@@ -5,8 +5,40 @@
     <string name="menu_subtitle">Encuentra lugares para comer cerca de UPAEP</string>
     <string name="menu_set_meals">Comida corrida y a la carta</string>
     <string name="menu_fast_food">Comida rápida</string>
-    <string name="menu_mexican">Comida mexicana</string>
     <string name="menu_international">Comida extranjera</string>
     <string name="menu_cafes">Cafeterías y postres</string>
+    <string name="menu_ventas">Ventas de estudiantes</string>
     <string name="menu_other">Otros</string>
+
+    <string name="btn_volver">← Volver</string>
+    <string name="lista_agregar">Agregar lugar o emprendimiento</string>
+    <string name="lista_vacia">Aún no hay lugares en esta sección</string>
+    <string name="item_horario">Horario: %1$s</string>
+
+    <string name="btn_como_llegar">Cómo llegar</string>
+    <string name="item_distancia_desconocida">Distancia: activa tu ubicación</string>
+    <string name="item_distancia_m">A %1$d m de ti</string>
+    <string name="item_distancia_km">A %1$.1f km de ti</string>
+    <string name="maps_error">No se pudo abrir el mapa en este dispositivo</string>
+    <string name="permiso_ubicacion_negado">Sin permiso de ubicación no se puede mostrar la distancia</string>
+    <string name="ubicacion_desactivada">Activa la ubicación del teléfono para ver las distancias</string>
+
+    <string name="agregar_titulo">Agregar lugar</string>
+    <string name="agregar_nombre">Nombre</string>
+    <string name="agregar_hint_nombre">Ej. Tacos Doña Mary</string>
+    <string name="agregar_descripcion">Descripción</string>
+    <string name="agregar_hint_descripcion">¿Qué venden? ¿Qué tiene de especial?</string>
+    <string name="agregar_horario">Horario</string>
+    <string name="agregar_hint_horario">Ej. 10:00 - 18:00</string>
+    <string name="agregar_coordenadas">Ubicación (coordenadas)</string>
+    <string name="agregar_hint_coordenadas">Ej. 19.0535, -98.2125</string>
+    <string name="agregar_ayuda_coordenadas">En Google Maps mantén presionado el lugar y copia los números que aparecen arriba.</string>
+    <string name="agregar_guardar">Guardar lugar</string>
+    <string name="agregar_cancelar">Cancelar</string>
+    <string name="error_nombre">Escribe un nombre</string>
+    <string name="error_coordenadas">Formato inválido. Usa: latitud, longitud</string>
+    <string name="lugar_guardado">Lugar guardado</string>
+    <string name="ubicacion_btn_permiso">Permitir acceso a la ubicación</string>
+    <string name="ubicacion_btn_activar">Activar la ubicación del teléfono</string>
+    <string name="ajustes_error">No se pudieron abrir los ajustes del dispositivo</string>
 </resources>

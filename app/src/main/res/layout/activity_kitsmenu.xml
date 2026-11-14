@@ -65,17 +65,6 @@
             app:cornerRadius="16dp" />
 
         <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnMexicana"
-            android:layout_width="match_parent"
-            android:layout_height="64dp"
-            android:layout_marginTop="10dp"
-            android:text="@string/menu_mexican"
-            android:textColor="#121212"
-            android:textSize="16sp"
-            app:backgroundTint="#2ECC71"
-            app:cornerRadius="16dp" />
-
-        <com.google.android.material.button.MaterialButton
             android:id="@+id/btnExtranjera"
             android:layout_width="match_parent"
             android:layout_height="64dp"
@@ -92,6 +81,17 @@
             android:layout_height="64dp"
             android:layout_marginTop="10dp"
             android:text="@string/menu_cafes"
+            android:textColor="#121212"
+            android:textSize="16sp"
+            app:backgroundTint="#2ECC71"
+            app:cornerRadius="16dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnVentas"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:layout_marginTop="10dp"
+            android:text="@string/menu_ventas"
             android:textColor="#121212"
             android:textSize="16sp"
             app:backgroundTint="#2ECC71"
