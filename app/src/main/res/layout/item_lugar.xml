@@ -81,5 +81,40 @@
             app:backgroundTint="#2ECC71"
             app:cornerRadius="12dp" />
 
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnItemEditar"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginEnd="4dp"
+                android:layout_weight="1"
+                android:text="@string/btn_editar"
+                android:textColor="#2ECC71"
+                android:textSize="13sp"
+                app:backgroundTint="#1E1E1E"
+                app:cornerRadius="12dp"
+                app:strokeColor="#2ECC71"
+                app:strokeWidth="1dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnItemEliminar"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="4dp"
+                android:layout_weight="1"
+                android:text="@string/btn_eliminar"
+                android:textColor="#E74C3C"
+                android:textSize="13sp"
+                app:backgroundTint="#1E1E1E"
+                app:cornerRadius="12dp"
+                app:strokeColor="#E74C3C"
+                app:strokeWidth="1dp" />
+        </LinearLayout>
+
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

@@ -4,6 +4,7 @@ import android.Manifest;
 import android.annotation.SuppressLint;
 import android.content.ActivityNotFoundException;
 import android.content.Context;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.location.Location;
@@ -23,6 +24,7 @@ import androidx.activity.result.ActivityResultCallback;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
@@ -151,6 +153,34 @@ public class Kitslista extends AppCompatActivity {
         }
     }
 
+    private void editaLugar(Lugar lugar) {
+        Intent intent = new Intent(Kitslista.this, Kitsagregar.class);
+        intent.putExtra("id", lugar.getId());
+        intent.putExtra("nombre", lugar.getNombre());
+        intent.putExtra("descripcion", lugar.getDescripcion());
+        intent.putExtra("horario", lugar.getHorario());
+        intent.putExtra("latitud", lugar.getLatitud());
+        intent.putExtra("longitud", lugar.getLongitud());
+        agregarLugarLauncher.launch(intent);
+    }
+
+    private void confirmaEliminar(final Lugar lugar) {
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.eliminar_titulo)
+                .setMessage(getString(R.string.eliminar_mensaje, lugar.getNombre()))
+                .setPositiveButton(R.string.eliminar_confirmar, new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        db.eliminarLugar(lugar.getId());
+                        recargaLista();
+                        Toast.makeText(Kitslista.this, R.string.lugar_eliminado,
+                                Toast.LENGTH_SHORT).show();
+                    }
+                })
+                .setNegativeButton(R.string.eliminar_cancelar, null)
+                .show();
+    }
+
     @SuppressLint("MissingPermission")
     private void iniciaUbicacion() {
         actualizaBanner();
@@ -201,7 +231,9 @@ public class Kitslista extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_kitslista);
-
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().hide();
+        }
         categoria = getIntent().getStringExtra("categoria");
         titulo = getIntent().getStringExtra("titulo");
         if (categoria == null) {
@@ -222,7 +254,17 @@ public class Kitslista extends AppCompatActivity {
 
         db = new DatabaseHelper(this);
         lugares.addAll(db.getLugaresPorCategoria(categoria));
-        adapter = new LugarAdapter(this, lugares);
+        adapter = new LugarAdapter(this, lugares, new LugarAdapter.OnLugarAccionListener() {
+            @Override
+            public void onEditar(Lugar lugar) {
+                editaLugar(lugar);
+            }
+
+            @Override
+            public void onEliminar(Lugar lugar) {
+                confirmaEliminar(lugar);
+            }
+        });
         lvwLugares.setAdapter(adapter);
         lvwLugares.setEmptyView(txtVacio);
 
@@ -247,8 +289,9 @@ public class Kitslista extends AppCompatActivity {
                     public void onActivityResult(ActivityResult resultado) {
                         if (resultado.getResultCode() == RESULT_OK && resultado.getData() != null) {
                             Intent datos = resultado.getData();
-                            Lugar nuevo = new Lugar(
-                                    0,
+                            long id = datos.getLongExtra("id", 0);
+                            Lugar lugar = new Lugar(
+                                    id,
                                     datos.getStringExtra("nombre"),
                                     datos.getStringExtra("descripcion"),
                                     datos.getStringExtra("horario"),
@@ -256,10 +299,17 @@ public class Kitslista extends AppCompatActivity {
                                     datos.getDoubleExtra("latitud", 0),
                                     datos.getDoubleExtra("longitud", 0)
                             );
-                            db.insertarLugar(nuevo);
+
+                            if (id == 0) {
+                                db.insertarLugar(lugar);
+                                Toast.makeText(Kitslista.this, R.string.lugar_guardado,
+                                        Toast.LENGTH_SHORT).show();
+                            } else {
+                                db.actualizarLugar(lugar);
+                                Toast.makeText(Kitslista.this, R.string.lugar_actualizado,
+                                        Toast.LENGTH_SHORT).show();
+                            }
                             recargaLista();
-                            Toast.makeText(Kitslista.this, R.string.lugar_guardado,
-                                    Toast.LENGTH_SHORT).show();
                         }
                     }
                 }

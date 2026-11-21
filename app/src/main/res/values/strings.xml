@@ -41,4 +41,14 @@
     <string name="ubicacion_btn_permiso">Permitir acceso a la ubicación</string>
     <string name="ubicacion_btn_activar">Activar la ubicación del teléfono</string>
     <string name="ajustes_error">No se pudieron abrir los ajustes del dispositivo</string>
+    <string name="btn_editar">Editar</string>
+    <string name="btn_eliminar">Eliminar</string>
+    <string name="editar_titulo">Editar lugar</string>
+    <string name="editar_guardar">Guardar cambios</string>
+    <string name="eliminar_titulo">Eliminar lugar</string>
+    <string name="eliminar_mensaje">¿Seguro que quieres eliminar \"%1$s\"? Esta acción no se puede deshacer.</string>
+    <string name="eliminar_confirmar">Eliminar</string>
+    <string name="eliminar_cancelar">Cancelar</string>
+    <string name="lugar_actualizado">Lugar actualizado</string>
+    <string name="lugar_eliminado">Lugar eliminado</string>
 </resources>

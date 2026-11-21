@@ -80,6 +80,22 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return getWritableDatabase().insert(TABLE_NAME, null, cv);
     }
 
+    public int actualizarLugar(Lugar lugar) {
+        ContentValues cv = new ContentValues();
+        cv.put(NOMBRE, lugar.getNombre());
+        cv.put(DESCRIPCION, lugar.getDescripcion());
+        cv.put(HORARIO, lugar.getHorario());
+        cv.put(LATITUD, lugar.getLatitud());
+        cv.put(LONGITUD, lugar.getLongitud());
+        return getWritableDatabase().update(TABLE_NAME, cv, ID + " = ?",
+                new String[]{String.valueOf(lugar.getId())});
+    }
+
+    public int eliminarLugar(long id) {
+        return getWritableDatabase().delete(TABLE_NAME, ID + " = ?",
+                new String[]{String.valueOf(id)});
+    }
+
     public ArrayList<Lugar> getLugaresPorCategoria(String categoria) {
         ArrayList<Lugar> lista = new ArrayList<>();
         Cursor cursor = getReadableDatabase().rawQuery(

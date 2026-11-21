@@ -18,8 +18,17 @@ import java.util.ArrayList;
 
 public class LugarAdapter extends ArrayAdapter<Lugar> {
 
-    public LugarAdapter(Context context, ArrayList<Lugar> lugares) {
+    public interface OnLugarAccionListener {
+        void onEditar(Lugar lugar);
+
+        void onEliminar(Lugar lugar);
+    }
+
+    private final OnLugarAccionListener listener;
+
+    public LugarAdapter(Context context, ArrayList<Lugar> lugares, OnLugarAccionListener listener) {
         super(context, 0, lugares);
+        this.listener = listener;
     }
 
     private int nombreCategoria(String categoria) {
@@ -73,6 +82,8 @@ public class LugarAdapter extends ArrayAdapter<Lugar> {
         TextView txtHorario = convertView.findViewById(R.id.txtItemHorario);
         TextView txtDistancia = convertView.findViewById(R.id.txtItemDistancia);
         Button btnMaps = convertView.findViewById(R.id.btnItemMaps);
+        Button btnEditar = convertView.findViewById(R.id.btnItemEditar);
+        Button btnEliminar = convertView.findViewById(R.id.btnItemEliminar);
 
         if (lugar != null) {
             txtCategoria.setText(nombreCategoria(lugar.getCategoria()));
@@ -93,6 +104,24 @@ public class LugarAdapter extends ArrayAdapter<Lugar> {
                 @Override
                 public void onClick(View v) {
                     abreMaps(lugar);
+                }
+            });
+
+            btnEditar.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    if (listener != null) {
+                        listener.onEditar(lugar);
+                    }
+                }
+            });
+
+            btnEliminar.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    if (listener != null) {
+                        listener.onEliminar(lugar);
+                    }
                 }
             });
         }

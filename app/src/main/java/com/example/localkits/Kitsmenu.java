@@ -22,6 +22,9 @@ public class Kitsmenu extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_kitsmenu);
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().hide();
+        }
 
         btnComidaCorrida = findViewById(R.id.btnComidaCorrida);
         btnComidaRapida = findViewById(R.id.btnComidaRapida);

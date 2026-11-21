@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -12,6 +13,8 @@ public class Kitsagregar extends AppCompatActivity {
 
     private EditText edtNombre, edtDescripcion, edtHorario, edtCoordenadas;
     private Button btnGuardarLugar, btnCancelarLugar, btnVolverAgregar;
+    private TextView txtTituloAgregar;
+    private long idEditando = 0;
 
     private double[] leeCoordenadas(String texto) {
         String[] partes = texto.split(",");
@@ -34,7 +37,10 @@ public class Kitsagregar extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_kitsagregar);
-
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().hide();
+        }
+        txtTituloAgregar = findViewById(R.id.txtTituloAgregar);
         edtNombre = findViewById(R.id.edtNombre);
         edtDescripcion = findViewById(R.id.edtDescripcion);
         edtHorario = findViewById(R.id.edtHorario);
@@ -42,6 +48,18 @@ public class Kitsagregar extends AppCompatActivity {
         btnGuardarLugar = findViewById(R.id.btnGuardarLugar);
         btnCancelarLugar = findViewById(R.id.btnCancelarLugar);
         btnVolverAgregar = findViewById(R.id.btnVolverAgregar);
+
+        idEditando = getIntent().getLongExtra("id", 0);
+        if (idEditando != 0) {
+            txtTituloAgregar.setText(R.string.editar_titulo);
+            btnGuardarLugar.setText(R.string.editar_guardar);
+            edtNombre.setText(getIntent().getStringExtra("nombre"));
+            edtDescripcion.setText(getIntent().getStringExtra("descripcion"));
+            edtHorario.setText(getIntent().getStringExtra("horario"));
+            double lat = getIntent().getDoubleExtra("latitud", 0);
+            double lng = getIntent().getDoubleExtra("longitud", 0);
+            edtCoordenadas.setText(lat + ", " + lng);
+        }
 
         btnVolverAgregar.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -79,6 +97,7 @@ public class Kitsagregar extends AppCompatActivity {
                 }
 
                 Intent datos = new Intent();
+                datos.putExtra("id", idEditando);
                 datos.putExtra("nombre", nombre);
                 datos.putExtra("descripcion", descripcion);
                 datos.putExtra("horario", horario);
