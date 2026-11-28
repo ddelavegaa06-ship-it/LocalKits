@@ -29,8 +29,12 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
+import androidx.core.graphics.Insets;
 import androidx.core.location.LocationManagerCompat;
 import androidx.core.util.Consumer;
+import androidx.core.view.OnApplyWindowInsetsListener;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 
 import java.util.ArrayList;
 import java.util.Map;
@@ -227,6 +231,22 @@ public class Kitslista extends AppCompatActivity implements LocationListener {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_kitslista);
+
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(android.R.id.content),
+                new OnApplyWindowInsetsListener() {
+                    @NonNull
+                    @Override
+                    public WindowInsetsCompat onApplyWindowInsets(@NonNull View v,
+                                                                  @NonNull WindowInsetsCompat insets) {
+                        Insets barras = insets.getInsets(
+                                WindowInsetsCompat.Type.systemBars()
+                                        | WindowInsetsCompat.Type.displayCutout()
+                                        | WindowInsetsCompat.Type.ime());
+                        v.setPadding(barras.left, barras.top, barras.right, barras.bottom);
+                        return WindowInsetsCompat.CONSUMED;
+                    }
+                });
+
         if (getSupportActionBar() != null) {
             getSupportActionBar().hide();
         }

@@ -7,7 +7,12 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.OnApplyWindowInsetsListener;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 
 public class Kitsagregar extends AppCompatActivity {
 
@@ -37,6 +42,22 @@ public class Kitsagregar extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_kitsagregar);
+
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(android.R.id.content),
+                new OnApplyWindowInsetsListener() {
+                    @NonNull
+                    @Override
+                    public WindowInsetsCompat onApplyWindowInsets(@NonNull View v,
+                                                                  @NonNull WindowInsetsCompat insets) {
+                        Insets barras = insets.getInsets(
+                                WindowInsetsCompat.Type.systemBars()
+                                        | WindowInsetsCompat.Type.displayCutout()
+                                        | WindowInsetsCompat.Type.ime());
+                        v.setPadding(barras.left, barras.top, barras.right, barras.bottom);
+                        return WindowInsetsCompat.CONSUMED;
+                    }
+                });
+
         if (getSupportActionBar() != null) {
             getSupportActionBar().hide();
         }

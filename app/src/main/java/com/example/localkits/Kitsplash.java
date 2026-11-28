@@ -6,10 +6,15 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.Message;
+import android.view.View;
 import android.widget.ProgressBar;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.OnApplyWindowInsetsListener;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 
 public class Kitsplash extends AppCompatActivity {
 
@@ -28,6 +33,21 @@ public class Kitsplash extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_kitsplash);
+
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(android.R.id.content),
+                new OnApplyWindowInsetsListener() {
+                    @NonNull
+                    @Override
+                    public WindowInsetsCompat onApplyWindowInsets(@NonNull View v,
+                                                                  @NonNull WindowInsetsCompat insets) {
+                        Insets barras = insets.getInsets(
+                                WindowInsetsCompat.Type.systemBars()
+                                        | WindowInsetsCompat.Type.displayCutout()
+                                        | WindowInsetsCompat.Type.ime());
+                        v.setPadding(barras.left, barras.top, barras.right, barras.bottom);
+                        return WindowInsetsCompat.CONSUMED;
+                    }
+                });
 
         pgbProgreso = findViewById(R.id.pgbProgreso);
         pgbProgreso.setProgress(0);
