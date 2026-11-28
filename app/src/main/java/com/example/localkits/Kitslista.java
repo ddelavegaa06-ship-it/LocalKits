@@ -12,6 +12,7 @@ import android.location.LocationListener;
 import android.location.LocationManager;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.CancellationSignal;
 import android.provider.Settings;
 import android.view.View;
 import android.widget.Button;
@@ -28,11 +29,13 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
+import androidx.core.location.LocationManagerCompat;
+import androidx.core.util.Consumer;
 
 import java.util.ArrayList;
 import java.util.Map;
 
-public class Kitslista extends AppCompatActivity {
+public class Kitslista extends AppCompatActivity implements LocationListener {
 
     private ArrayList<Lugar> lugares = new ArrayList<>();
     private LugarAdapter adapter;
@@ -48,27 +51,25 @@ public class Kitslista extends AppCompatActivity {
     private ActivityResultLauncher<String[]> permisosLauncher;
     private ActivityResultLauncher<Intent> agregarLugarLauncher;
 
-    private final LocationListener locationListener = new LocationListener() {
-        @Override
-        public void onLocationChanged(@NonNull Location location) {
-            ultimaUbicacion = location;
-            actualizaDistancias(location);
-        }
+    @Override
+    public void onLocationChanged(@NonNull Location location) {
+        ultimaUbicacion = location;
+        actualizaDistancias(location);
+    }
 
-        @Override
-        public void onProviderEnabled(@NonNull String provider) {
-            actualizaBanner();
-        }
+    @Override
+    public void onProviderEnabled(@NonNull String provider) {
+        actualizaBanner();
+    }
 
-        @Override
-        public void onProviderDisabled(@NonNull String provider) {
-            actualizaBanner();
-        }
+    @Override
+    public void onProviderDisabled(@NonNull String provider) {
+        actualizaBanner();
+    }
 
-        @Override
-        public void onStatusChanged(String provider, int status, Bundle extras) {
-        }
-    };
+    @Override
+    public void onStatusChanged(String provider, int status, Bundle extras) {
+    }
 
     private boolean tienePermisoUbicacion() {
         return ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION)
@@ -190,40 +191,35 @@ public class Kitslista extends AppCompatActivity {
         }
 
         locationManager = (LocationManager) getSystemService(Context.LOCATION_SERVICE);
-        locationManager.removeUpdates(locationListener);
 
-        boolean gps = locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER);
-        boolean red = locationManager.isProviderEnabled(LocationManager.NETWORK_PROVIDER);
-
-        if (!gps && !red) {
+        ArrayList<String> proveedoresActivos = new ArrayList<>();
+        if (locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER)) {
+            proveedoresActivos.add(LocationManager.GPS_PROVIDER);
+        }
+        if (locationManager.isProviderEnabled(LocationManager.NETWORK_PROVIDER)) {
+            proveedoresActivos.add(LocationManager.NETWORK_PROVIDER);
+        }
+        if (proveedoresActivos.isEmpty()) {
             return;
         }
 
-        Location ultima = null;
-
-        if (gps) {
+        for (String proveedor : proveedoresActivos) {
             try {
-                ultima = locationManager.getLastKnownLocation(LocationManager.GPS_PROVIDER);
-                locationManager.requestLocationUpdates(LocationManager.GPS_PROVIDER, 5000, 10, locationListener);
+                LocationManagerCompat.getCurrentLocation(locationManager,
+                        proveedor,
+                        (CancellationSignal) null,
+                        ContextCompat.getMainExecutor(this),
+                        new Consumer<Location>() {
+                            @Override
+                            public void accept(Location location) {
+                                if (location != null) {
+                                    Kitslista.this.onLocationChanged(location);
+                                }
+                            }
+                        });
             } catch (SecurityException e) {
                 e.printStackTrace();
             }
-        }
-
-        if (red) {
-            try {
-                if (ultima == null) {
-                    ultima = locationManager.getLastKnownLocation(LocationManager.NETWORK_PROVIDER);
-                }
-                locationManager.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, 5000, 10, locationListener);
-            } catch (SecurityException e) {
-                e.printStackTrace();
-            }
-        }
-
-        if (ultima != null) {
-            ultimaUbicacion = ultima;
-            actualizaDistancias(ultima);
         }
     }
 
@@ -343,16 +339,20 @@ public class Kitslista extends AppCompatActivity {
     }
 
     @Override
-    protected void onStart() {
-        super.onStart();
+    protected void onResume() {
+        super.onResume();
         iniciaUbicacion();
     }
 
     @Override
-    protected void onStop() {
-        super.onStop();
-        if (locationManager != null) {
-            locationManager.removeUpdates(locationListener);
+    public void onPause() {
+        super.onPause();
+        try {
+            if (locationManager != null) {
+                locationManager.removeUpdates(this);
+            }
+        } catch (SecurityException ex) {
+            ex.printStackTrace();
         }
     }
 
