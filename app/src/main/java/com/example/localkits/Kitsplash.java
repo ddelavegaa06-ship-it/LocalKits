@@ -1,3 +1,7 @@
+/* Proyecto: LocalKits
+ * Integrantes: David de la Vega Alonso & Enrique Joel Martínez Ruvalcaba
+ * Carrera :Ingeniería en Computación y Sistemas
+ * */
 package com.example.localkits;
 
 import android.annotation.SuppressLint;
